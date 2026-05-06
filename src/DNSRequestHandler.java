@@ -19,9 +19,17 @@
             DNSRecord cachedRecord = cache.lookup(queries[i]);
             if ( cachedRecord != null ) {
                 answers[i] = cachedRecord;
-                //add answer to response
             } else {
                 DNSMessage googleResponse = ForwardHandler.forwardRequestToGoogle(requestData);
+
+                // Upstream failed (network error) or returned no answers — reply SERVFAIL.
+                if (googleResponse == null
+                        || googleResponse.getAnswers() == null
+                        || googleResponse.getAnswers().length == 0) {
+                    System.err.println("SERVFAIL: upstream returned no answer for query " + queries[i]);
+                    return DNSMessage.buildServfailResponse(request).toBytes();
+                }
+
                 answers[i] = googleResponse.getAnswers()[0]; // Add first answer from google to Record[]
                 cache.insert(queries[i], answers[i]);
             }

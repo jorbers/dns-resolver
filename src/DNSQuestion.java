@@ -19,12 +19,9 @@
     +--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+
  */
 
-import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
-import java.io.DataInput;
 import java.io.DataInputStream;
 import java.io.IOException;
-import java.io.InputStream;
 import java.util.HashMap;
 
 public class DNSQuestion {

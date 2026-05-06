@@ -4,7 +4,6 @@ import java.io.DataInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 
@@ -88,6 +87,17 @@ public class DNSMessage {
         return response;
     }
 
+    /**
+     * Builds a SERVFAIL response (RCODE=2, RFC 1035 §4.1.1) for the given request.
+     * Used when upstream forwarding fails or returns no answers.
+     * Reuses buildResponse() with no answers, then sets RCODE bits 3-0 to 0x2.
+     */
+    public static DNSMessage buildServfailResponse(DNSMessage request) {
+        DNSMessage response = buildResponse(request, new DNSRecord[0]);
+        response.header.flags |= 0x0002; // RCODE = 2 (SERVFAIL)
+        return response;
+    }
+
         /*
      * Use for where there is compression and need to know where to find previous mention of domain name
      * Method should make a ByteArrayInputStream and pass it into other readDomainName method
@@ -159,8 +169,10 @@ public class DNSMessage {
         HashMap<String, Integer> domainLocations = new HashMap<>(); // Passed to writeDomainName
         header.writeBytes(baos);
 
-        for (DNSQuestion q : questions) {
-            q.writeBytes(baos, domainLocations);    // Pass to DNSQuestion writeBytes method
+        if (questions != null) {
+            for (DNSQuestion q : questions) {
+                q.writeBytes(baos, domainLocations);    // Pass to DNSQuestion writeBytes method
+            }
         }
 
         if (answers != null) {

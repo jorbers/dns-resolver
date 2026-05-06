@@ -109,7 +109,14 @@ dig example.com @127.0.0.1 -p 53
 make test
 ```
 
-Runs JUnit 4 tests via the bundled JARs in `lib/`. Currently covers `DNSHeaderTest` (header decoding and response header construction).
+Runs JUnit 4 tests via the bundled JARs in `lib/`. The Makefile discovers all `*Test` classes automatically.
+
+| Test class | What it covers |
+|---|---|
+| `DNSHeaderTest` | Header byte decoding; response-header construction (QR bit, ID echo). |
+| `DNSQuestionTest` | `equals()`/`hashCode()` contract on the cache key; HashMap round-trip. |
+| `DNSCacheTest` | Insert, lookup-hit, null-insert no-op, TTL expiry (records with elapsed TTL return null). |
+| `DNSMessageTest` | `joinDomainName()`; `writeDomainName`/`readDomainName` round-trips; compression-pointer deduplication. |
 
 ## Known Limitations
 

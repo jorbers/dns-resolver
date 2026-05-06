@@ -1,20 +1,10 @@
 
-import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 
 import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
 
-// /*
-//  * Representation of a DNS header. 
-//  * This class stores the data provided by the 12 byte header.
-//  * Responsible for decoding the DNS header from input stream, 
-//  * creating the response header, and encoding the header to bytes
-//  * and sending back a response (array of bytes) to the client using 
-//  * the OutputStream interface 
-//  */
 /*
                               1  1  1  1  1  1    
 0  1  2  3  4  5  6  7  8  9  0  1  2  3  4  5

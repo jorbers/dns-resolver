@@ -13,7 +13,8 @@ run: compile_src
 	java -cp "bin:lib/*" DNSServer
 
 test: compile_tests
-	java -cp "bin:lib/*" org.junit.runner.JUnitCore DNSHeaderTest
+	java -cp "bin:lib/*" org.junit.runner.JUnitCore \
+	  $(shell find bin -name '*Test.class' | sed 's|bin/||;s|\.class||')
 
 clean:
 	rm -rf bin
