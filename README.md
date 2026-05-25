@@ -4,6 +4,14 @@
 
 A local DNS forwarding resolver written in Java. Listens for UDP DNS queries on port 53, checks an in-memory TTL-aware cache, and forwards cache misses to Google Public DNS (`8.8.8.8`). Implements RFC 1035 wire-format parsing including domain name compression.
 
+## Demo
+
+**Cache miss** — first query forwards to Google (~65ms):
+![Cache miss](assets/cache-miss-example.png)
+
+**Cache hit** — same query served from local cache (~0ms):
+![Cache hit](assets/cache-hit-example.png)
+
 ## Key Concepts Demonstrated
 
 - **RFC 1035 wire-format parsing** — decodes the 12-byte DNS header with bitwise flag extraction (`QR`, `Opcode`, `RD`, `RA`, `RCODE` via shift-and-mask) and resolves compressed domain name pointer chains at the byte level
